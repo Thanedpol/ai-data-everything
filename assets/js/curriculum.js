@@ -41,7 +41,7 @@ window.CURRICULUM = {
     f1: {
       stage: "พื้นฐานร่วม", title: "เรียนกับ AI ให้เป็น", weeks: 1,
       summary: "ตั้ง AI เป็นติวเตอร์ส่วนตัว ถามให้ได้คำตอบที่ใช้เรียนต่อได้ และตรวจคำตอบเป็น ก่อนเริ่มเนื้อหา Data จริง",
-      concepts: ["บทบาทติวเตอร์ (Role)", "ให้บริบท: ระดับ เป้าหมาย เวลา", "Socratic method", "ขอตัวอย่างแล้วลองเอง", "ตรวจคำตอบ AI กับเอกสารทางการ", "จดบันทึกการเรียน"],
+      concepts: ["บทบาทติวเตอร์ (Role)", "ให้บริบท เช่น ระดับ เป้าหมาย เวลา", "Socratic method", "ขอตัวอย่างแล้วลองเอง", "ตรวจคำตอบ AI กับเอกสารทางการ", "จดบันทึกการเรียน"],
       outcomes: [
         "เขียน Prompt ที่บอกระดับความรู้ เป้าหมาย และรูปแบบคำตอบที่ต้องการได้",
         "ให้ AI ออกโจทย์และตรวจคำตอบโดยไม่เฉลยก่อน",
@@ -65,7 +65,7 @@ window.CURRICULUM = {
     f2: {
       stage: "พื้นฐานร่วม", title: "Spreadsheet และการอ่านข้อมูล", weeks: 2,
       summary: "ใช้ Excel หรือ Google Sheets จัดการข้อมูลจริงได้คล่อง และอ่านตารางเป็น ก่อนก้าวไป SQL และ Python",
-      concepts: ["ชนิดข้อมูล: ตัวเลข ข้อความ วันที่", "Data ที่เป็นระเบียบ (Tidy data)", "SUMIFS / COUNTIFS", "XLOOKUP / VLOOKUP", "Pivot Table", "การทำความสะอาดข้อมูลเบื้องต้น", "กราฟพื้นฐาน"],
+      concepts: ["ชนิดข้อมูล ตัวเลข ข้อความ วันที่", "Data ที่เป็นระเบียบ (Tidy data)", "SUMIFS / COUNTIFS", "XLOOKUP / VLOOKUP", "Pivot Table", "การทำความสะอาดข้อมูลเบื้องต้น", "กราฟพื้นฐาน"],
       outcomes: [
         "แปลงข้อมูลยุ่ง ๆ ให้อยู่ในรูปตารางที่ 1 แถว = 1 รายการ",
         "สรุปยอดขายตามเดือน ภาค และสินค้าด้วย Pivot Table",
@@ -140,7 +140,7 @@ window.CURRICULUM = {
     f5: {
       stage: "พื้นฐานร่วม", title: "สถิติที่ใช้จริงในงาน", weeks: 2,
       summary: "สถิติเท่าที่ต้องใช้ตัดสินใจกับข้อมูล ไม่ต้องจำสูตร แต่ต้องรู้ว่าตัวเลขแต่ละตัวบอกอะไรและหลอกเราได้อย่างไร",
-      concepts: ["Mean / Median / Mode", "การกระจาย: SD, Percentile", "Distribution และ Outlier", "Correlation ≠ Causation", "Sampling และ Bias", "ช่วงความเชื่อมั่น", "p-value แบบเข้าใจ"],
+      concepts: ["Mean / Median / Mode", "การกระจาย SD และ Percentile", "Distribution และ Outlier", "Correlation ≠ Causation", "Sampling และ Bias", "ช่วงความเชื่อมั่น", "p-value แบบเข้าใจ"],
       outcomes: [
         "เลือกใช้ค่าเฉลี่ยหรือมัธยฐานได้ถูกกับข้อมูลรายได้หรือยอดซื้อ",
         "อธิบายให้คนไม่ใช่สาย Data ฟังได้ว่าทำไมความสัมพันธ์ไม่ใช่เหตุผล",
@@ -165,7 +165,7 @@ window.CURRICULUM = {
     /* ---------- Data Analytics ---------- */
     da1: {
       stage: "Data Analytics", title: "SQL ขั้นกลางสำหรับงานวิเคราะห์", weeks: 3,
-      summary: "SQL ที่ Analyst ใช้ทุกวัน: CTE, Window function, Cohort และ Funnel",
+      summary: "SQL ที่ Analyst ใช้ทุกวัน ได้แก่ CTE, Window function, Cohort และ Funnel",
       concepts: ["CTE (WITH)", "ROW_NUMBER / RANK", "LAG / LEAD", "Running total", "Date functions", "Cohort analysis", "Funnel analysis"],
       outcomes: [
         "คำนวณยอดขายสะสมและการเติบโตเทียบเดือนก่อนได้ใน Query เดียว",
@@ -189,7 +189,7 @@ window.CURRICULUM = {
     da2: {
       stage: "Data Analytics", title: "Data Cleaning และ EDA ด้วย pandas", weeks: 3,
       summary: "ข้อมูลจริงสกปรกเสมอ เรียนวิธีตรวจ ทำความสะอาด และสำรวจข้อมูลจนรู้ว่าควรถามคำถามอะไรต่อ",
-      concepts: ["ตรวจคุณภาพ: missing, duplicate, ชนิดผิด", "แปลงวันที่และข้อความไทย", "Outlier", "Groupby + agg หลายค่า", "pivot_table", "EDA checklist", "บันทึกสิ่งที่พบ"],
+      concepts: ["ตรวจคุณภาพ เช่น ค่าว่าง แถวซ้ำ ชนิดผิด", "แปลงวันที่และข้อความไทย", "Outlier", "Groupby + agg หลายค่า", "pivot_table", "EDA checklist", "บันทึกสิ่งที่พบ"],
       outcomes: [
         "มี Checklist ตรวจข้อมูลใหม่ทุกชุดก่อนวิเคราะห์",
         "จัดการชื่อจังหวัดสะกดไม่ตรงกันและวันที่หลายรูปแบบได้",
@@ -213,9 +213,9 @@ window.CURRICULUM = {
     da3: {
       stage: "Data Analytics", title: "Visualization และ Data Storytelling", weeks: 2,
       summary: "เลือกกราฟให้ตรงคำถาม ตัดสิ่งรกออก และเล่าเรื่องจากข้อมูลจนคนฟังตัดสินใจได้",
-      concepts: ["เลือกกราฟตามคำถาม", "ลดสิ่งรก (Declutter)", "สีเพื่อเน้น", "หัวกราฟที่เป็นข้อสรุป", "โครงเรื่อง: บริบท ปัญหา ข้อค้นพบ ข้อเสนอ", "matplotlib / seaborn / plotly"],
+      concepts: ["เลือกกราฟตามคำถาม", "ลดสิ่งรก (Declutter)", "สีเพื่อเน้น", "หัวกราฟที่เป็นข้อสรุป", "โครงเรื่องแบบ บริบท ปัญหา ข้อค้นพบ ข้อเสนอ", "matplotlib / seaborn / plotly"],
       outcomes: [
-        "เขียนหัวกราฟที่บอกข้อสรุป ไม่ใช่แค่ชื่อแกน",
+        "เขียนหัวกราฟให้เป็นข้อสรุป แทนการใส่แค่ชื่อแกน",
         "เปลี่ยนกราฟรก ๆ ให้เหลือแต่สิ่งที่ต้องเห็น",
         "นำเสนอผลวิเคราะห์ใน 5 นาทีได้"
       ],
@@ -237,7 +237,7 @@ window.CURRICULUM = {
     da4: {
       stage: "Data Analytics", title: "BI Dashboard", weeks: 3,
       summary: "สร้าง Dashboard ที่คนเปิดดูจริง ด้วย Power BI, Looker Studio หรือ Tableau",
-      concepts: ["ออกแบบ Dashboard จากคำถามผู้ใช้", "KPI และนิยามตัวชี้วัด", "Data model / ความสัมพันธ์ตาราง", "Measure (DAX เบื้องต้น)", "Filter และ Drill-down", "Refresh และแหล่งข้อมูล"],
+      concepts: ["ออกแบบ Dashboard จากคำถามผู้ใช้", "KPI และนิยามตัวชี้วัด", "Data model และความสัมพันธ์ตาราง", "Measure (DAX เบื้องต้น)", "Filter และ Drill-down", "Refresh และแหล่งข้อมูล"],
       outcomes: [
         "สัมภาษณ์ผู้ใช้แล้วสรุปเป็นคำถามที่ Dashboard ต้องตอบ",
         "สร้าง Dashboard 1 หน้าที่ตอบคำถามหลักได้ใน 10 วินาที",
@@ -263,7 +263,7 @@ window.CURRICULUM = {
       summary: "เข้าใจตัวเลขที่ธุรกิจใช้วัดผล และออกแบบการทดลองเพื่อพิสูจน์ว่าสิ่งที่เปลี่ยนได้ผลจริง",
       concepts: ["North Star metric", "Conversion, AOV, Retention, CLV", "Unit economics", "ออกแบบ A/B test", "Sample size", "Statistical vs practical significance", "Guardrail metric"],
       outcomes: [
-        "แตกยอดขายเป็นตัวขับเคลื่อน (ลูกค้า × ความถี่ × มูลค่าต่อครั้ง) แล้วหาจุดที่เปลี่ยน",
+        "แตกยอดขายเป็นจำนวนลูกค้า × ความถี่ × มูลค่าต่อครั้ง แล้วหาจุดที่เปลี่ยน",
         "ออกแบบ A/B test พร้อมสมมติฐานและขนาดตัวอย่าง",
         "สรุปผลทดลองให้ทีมตัดสินใจได้"
       ],
@@ -275,7 +275,7 @@ window.CURRICULUM = {
         { t: "Evan Miller: A/B testing tools", u: "https://www.evanmiller.org/ab-testing/", k: "เครื่องมือ" },
         { t: "Intro to Statistics with Python (Khan Academy)", u: "https://www.khanacademy.org/math/statistics-probability/significance-tests-one-sample", k: "คอร์ส" }
       ],
-      project: { t: "Metric tree ของธุรกิจที่ชอบ", d: "เลือกธุรกิจ 1 แห่ง (เช่น ร้านกาแฟ แอปส่งอาหาร) วาด Metric tree และออกแบบ A/B test 1 เรื่องที่จะเพิ่ม North Star", out: "เอกสาร 2 หน้า: Metric tree + แผนทดลอง" },
+      project: { t: "Metric tree ของธุรกิจที่ชอบ", d: "เลือกธุรกิจ 1 แห่ง (เช่น ร้านกาแฟ แอปส่งอาหาร) วาด Metric tree และออกแบบ A/B test 1 เรื่องที่จะเพิ่ม North Star", out: "เอกสาร 2 หน้า มี Metric tree และแผนทดลอง" },
       quiz: [
         { q: "A/B test ได้ p-value = 0.03 แต่ conversion เพิ่มแค่ 0.05% ควรสรุปอย่างไร", c: ["ใช้ทันทีเพราะมีนัยสำคัญ", "มีนัยสำคัญทางสถิติ แต่ต้องดูว่าผลต่างขนาดนี้คุ้มค่าทางธุรกิจหรือไม่", "ไม่มีนัยสำคัญ", "ต้องรันใหม่"], a: 1, e: "นัยสำคัญทางสถิติบอกว่าผลไม่น่าเกิดจากความบังเอิญ แต่ไม่ได้บอกว่าคุ้มที่จะทำ" },
         { q: "ยอดขาย = ? ข้อใดแตกได้ถูกต้องและใช้หาสาเหตุได้", c: ["ลูกค้า + ราคา", "จำนวนลูกค้าที่ซื้อ × จำนวนครั้งต่อคน × มูลค่าต่อครั้ง", "กำไร − ต้นทุน", "ยอดขายเดือนนี้ − เดือนก่อน"], a: 1, e: "แตกเป็นตัวคูณทำให้หาได้ว่าส่วนไหนเปลี่ยน" }
@@ -301,7 +301,7 @@ window.CURRICULUM = {
       project: { t: "Portfolio site บน GitHub", d: "รวมโปรเจกต์ SQL, Dashboard และ EDA ไว้ในหน้าเดียว แต่ละชิ้นบอกคำถาม วิธี ผล และลิงก์", out: "ลิงก์ GitHub profile หรือ GitHub Pages" },
       quiz: [
         { q: "โปรเจกต์ Portfolio แบบใดดึงความสนใจผู้สัมภาษณ์ได้มากที่สุด", c: ["Titanic survival เหมือนทุกคน", "ข้อมูลจริงที่ตอบคำถามธุรกิจชัด พร้อมข้อเสนอแนะ", "โค้ดยาวที่สุด", "กราฟเยอะที่สุด"], a: 1, e: "ผู้สัมภาษณ์อยากเห็นว่าคุณคิดแบบธุรกิจและเอาข้อมูลไปสู่การตัดสินใจได้" },
-        { q: "คำถาม เล่าถึงครั้งที่ข้อมูลขัดกับความเชื่อของหัวหน้า ใช้โครงตอบแบบใด", c: ["ตอบสั้นที่สุด", "STAR: สถานการณ์ งาน การกระทำ ผลลัพธ์", "ยกทฤษฎี", "เล่าตามเวลา"], a: 1, e: "STAR ทำให้คำตอบมีโครงและจบที่ผลลัพธ์" }
+        { q: "คำถาม เล่าถึงครั้งที่ข้อมูลขัดกับความเชื่อของหัวหน้า ใช้โครงตอบแบบใด", c: ["ตอบสั้นที่สุด", "STAR คือ สถานการณ์ งาน การกระทำ ผลลัพธ์", "ยกทฤษฎี", "เล่าตามเวลา"], a: 1, e: "STAR ทำให้คำตอบมีโครงและจบที่ผลลัพธ์" }
       ]
     },
 
@@ -350,13 +350,13 @@ window.CURRICULUM = {
       ],
       project: { t: "ทำนายลูกค้าที่จะเลิกใช้ (Churn)", d: "ใช้ชุดข้อมูล Telco churn บน Kaggle สร้างโมเดลอย่างน้อย 3 ตัว เทียบกับ baseline และอธิบายผลให้ฝ่ายการตลาด", out: "Notebook + สรุป 1 หน้าว่าควรโทรหาลูกค้ากลุ่มไหนก่อน" },
       quiz: [
-        { q: "ทำ StandardScaler กับข้อมูลทั้งหมดก่อนแบ่ง train/test ปัญหาคืออะไร", c: ["ช้า", "Data leakage: ข้อมูล test รั่วเข้าไปตอน fit scaler", "โมเดลไม่ทำงาน", "ไม่มีปัญหา"], a: 1, e: "ต้อง fit ตัวแปลงข้อมูลกับ train เท่านั้น ใช้ Pipeline ช่วยป้องกันเรื่องนี้" },
+        { q: "ทำ StandardScaler กับข้อมูลทั้งหมดก่อนแบ่ง train/test ปัญหาคืออะไร", c: ["ช้า", "Data leakage เพราะข้อมูล test รั่วเข้าไปตอน fit scaler", "โมเดลไม่ทำงาน", "ไม่มีปัญหา"], a: 1, e: "ต้อง fit ตัวแปลงข้อมูลกับ train เท่านั้น ใช้ Pipeline ช่วยป้องกันเรื่องนี้" },
         { q: "จัดกลุ่มลูกค้าโดยไม่มีคำตอบให้เรียน ใช้วิธีใด", c: ["Logistic regression", "K-means clustering", "Random forest classifier", "Linear regression"], a: 1, e: "ไม่มี label ให้เรียน จึงเป็น Unsupervised learning เช่น K-means" }
       ]
     },
     ds3: {
       stage: "Data Science", title: "Feature Engineering และการวัดผลโมเดล", weeks: 3,
-      summary: "ส่วนที่ทำให้โมเดลดีขึ้นจริง: สร้าง Feature จากความรู้ธุรกิจ เลือกตัวชี้วัดให้ถูก และอธิบายโมเดล",
+      summary: "ส่วนที่ทำให้โมเดลดีขึ้นจริง คือสร้าง Feature จากความรู้ธุรกิจ เลือกตัวชี้วัดให้ถูก และอธิบายโมเดล",
       concepts: ["Encoding categorical", "Feature จากวันที่และพฤติกรรม", "Cross-validation", "Precision / Recall / F1 / ROC-AUC", "Imbalanced data", "Hyperparameter tuning", "Feature importance / SHAP"],
       outcomes: [
         "เลือก Metric ตามต้นทุนของการทำนายผิดแต่ละแบบ",
@@ -404,7 +404,7 @@ window.CURRICULUM = {
     },
     ds5: {
       stage: "Data Science", title: "LLM และ GenAI สำหรับงานข้อมูล", weeks: 3,
-      summary: "ใช้ LLM ทำงานกับข้อมูลจริง: Embedding, ค้นหาเชิงความหมาย, RAG และการประเมินผล",
+      summary: "ใช้ LLM ทำงานกับข้อมูลจริงด้วย Embedding การค้นหาเชิงความหมาย RAG และการประเมินผล",
       concepts: ["Token และ Context window", "Prompt สำหรับระบบ (System prompt)", "Embedding", "Vector search", "RAG", "Structured output (JSON)", "ประเมินผล LLM"],
       outcomes: [
         "เรียก LLM API แล้วรับผลเป็น JSON ที่เอาไปใช้ต่อได้",
@@ -447,7 +447,7 @@ window.CURRICULUM = {
       ],
       project: { t: "Churn model ที่ใช้งานได้จริง", d: "นำโมเดล Churn มาทำ API + Docker + หน้าเดโม Streamlit พร้อมบันทึกการทดลองใน MLflow", out: "Repo ที่คนอื่น clone แล้วรันได้ด้วยคำสั่งเดียว" },
       quiz: [
-        { q: "โมเดลแม่นมากตอนเทรน แต่ผ่านไป 3 เดือนผลแย่ลง สาเหตุที่น่าจะเป็นที่สุด", c: ["โค้ดเสีย", "Data drift: ลักษณะข้อมูลจริงเปลี่ยนไปจากตอนเทรน", "เซิร์ฟเวอร์ช้า", "Feature มากไป"], a: 1, e: "พฤติกรรมลูกค้าและตลาดเปลี่ยนเสมอ จึงต้อง monitor และเทรนใหม่เป็นระยะ" },
+        { q: "โมเดลแม่นมากตอนเทรน แต่ผ่านไป 3 เดือนผลแย่ลง สาเหตุที่น่าจะเป็นที่สุด", c: ["โค้ดเสีย", "Data drift คือลักษณะข้อมูลจริงเปลี่ยนไปจากตอนเทรน", "เซิร์ฟเวอร์ช้า", "Feature มากไป"], a: 1, e: "พฤติกรรมลูกค้าและตลาดเปลี่ยนเสมอ จึงต้อง monitor และเทรนใหม่เป็นระยะ" },
         { q: "Experiment tracking ช่วยอะไร", c: ["ทำให้โมเดลแม่นขึ้นเอง", "บันทึกพารามิเตอร์ ข้อมูล และผลของทุกการทดลองให้ย้อนดูและทำซ้ำได้", "ลดเวลาเทรน", "แทน Git"], a: 1, e: "เมื่อทดลองหลายสิบรอบ การบันทึกอย่างเป็นระบบทำให้รู้ว่าโมเดลที่ดีที่สุดมาจากการตั้งค่าใด" }
       ]
     },
@@ -455,7 +455,7 @@ window.CURRICULUM = {
     /* ---------- Data Engineering ---------- */
     de1: {
       stage: "Data Engineering", title: "Linux, Command line และ Git", weeks: 2,
-      summary: "เครื่องมือพื้นฐานของวิศวกร: ทำงานในเทอร์มินัล จัดการไฟล์ และเก็บโค้ดด้วย Git",
+      summary: "เครื่องมือพื้นฐานที่วิศวกรใช้ทุกวัน ทั้งเทอร์มินัล การจัดการไฟล์ และการเก็บโค้ดด้วย Git",
       concepts: ["คำสั่ง Shell พื้นฐาน", "Pipe และ redirect", "สิทธิ์ไฟล์", "Environment variable", "Git: commit, branch, merge", "Pull request", "SSH key"],
       outcomes: [
         "จัดการไฟล์ CSV ขนาดใหญ่ด้วยคำสั่ง head, wc, grep, sort",
@@ -480,7 +480,7 @@ window.CURRICULUM = {
     de2: {
       stage: "Data Engineering", title: "Data Modeling และ Data Warehouse", weeks: 3,
       summary: "ออกแบบโครงสร้างข้อมูลที่ Query เร็ว ตีความตรงกัน และรองรับการเติบโต",
-      concepts: ["OLTP vs OLAP", "Normalization", "Star schema: Fact และ Dimension", "Grain", "Slowly Changing Dimension", "Partition และ Clustering", "Data lake / Lakehouse"],
+      concepts: ["OLTP vs OLAP", "Normalization", "Star schema กับ Fact และ Dimension", "Grain", "Slowly Changing Dimension", "Partition และ Clustering", "Data lake / Lakehouse"],
       outcomes: [
         "ออกแบบ Star schema จากระบบขายหน้าร้านได้",
         "กำหนด Grain ของ Fact table ได้ชัดก่อนเริ่มสร้าง",
@@ -591,7 +591,7 @@ window.CURRICULUM = {
         { t: "Great Expectations (GX) Docs", u: "https://docs.greatexpectations.io/", k: "เอกสาร" },
         { t: "Data Engineering Zoomcamp", u: "https://github.com/DataTalksClub/data-engineering-zoomcamp", k: "คอร์ส" }
       ],
-      project: { t: "Pipeline ครบวงจร (Capstone)", d: "ดึงข้อมูลเปิด → โหลดเข้า Cloud → แปลงด้วย dbt → ตรวจคุณภาพ → รันด้วย Orchestrator → แสดงบน Dashboard", out: "Repo พร้อมแผนภาพสถาปัตยกรรมและวิดีโอสาธิต 3 นาที" },
+      project: { t: "Pipeline ครบวงจร (Capstone)", d: "ดึงข้อมูลเปิด โหลดเข้า Cloud แปลงด้วย dbt ตรวจคุณภาพ รันด้วย Orchestrator แล้วแสดงบน Dashboard", out: "Repo พร้อมแผนภาพสถาปัตยกรรมและวิดีโอสาธิต 3 นาที" },
       quiz: [
         { q: "รายงานต้องการยอดขายรายวัน อัปเดตวันละครั้งตอนเช้า ควรใช้แบบใด", c: ["Streaming ด้วย Kafka", "Batch pipeline รายวัน", "Real-time ML", "แก้ Excel ด้วยมือ"], a: 1, e: "เลือกความซับซ้อนให้พอดีกับความต้องการ Batch ง่ายกว่าและถูกกว่ามากเมื่อไม่ต้องการเรียลไทม์" },
         { q: "Data contract คืออะไร", c: ["สัญญาจ้างงาน", "ข้อตกลงระหว่างทีมต้นทางกับทีมใช้ข้อมูลเรื่อง schema ความหมาย และคุณภาพ", "ไฟล์ CSV", "สิทธิ์ใช้ Cloud"], a: 1, e: "ช่วยให้การเปลี่ยนแปลงฝั่งต้นทางไม่ทำ Pipeline ปลายทางพังโดยไม่รู้ตัว" }
