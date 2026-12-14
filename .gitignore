@@ -1,0 +1,14 @@
+# Windows and Office leftovers: never push these
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+*.bak
+.~lock.*
+
+# Editors
+.vscode/
+.idea/
+
+# Sync script log (stays on your machine)
+sync.log
