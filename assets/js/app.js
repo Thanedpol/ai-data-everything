@@ -6,7 +6,7 @@
   const $ = (sel, el = document) => el.querySelector(sel);
   const app = $("#app");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
   const trackById = (id) => C.tracks.find((t) => t.id === id);
   const mod = (id) => {
     const base = C.modules[id], d = DEEP[id] || {};
@@ -73,6 +73,21 @@
       if (b.table) { const [h, ...rows] = b.table; return `<div class="tbl"><table><thead><tr>${h.map((x) => `<th>${inline(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x) => `<td>${inline(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
       return "";
     }).join("");
+  }
+
+  /* ---------- ที่มา และวิดีโอ (ข้อมูลอยู่ใน sources.js) ---------- */
+  const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  function sourcesBlock(mid) {
+    const own = ((window.SOURCES || {})[mid] || {}).src || [];
+    const news = ((window.UPDATES || {}).items || []).filter((x) => x.m === mid && !own.some((o) => o.u === x.u)).map((x) => ({ t: x.t, u: x.u, d: x.d }));
+    const rows = own.concat(news);
+    if (!rows.length) return "";
+    return `<section class="block" id="sources"><h3>ที่มาและเอกสารอ้างอิง</h3><div class="tbl"><table><tbody>${rows.map((r) => `<tr><td>${ext(r.u, r.t)}</td><td class="small muted">${esc(r.d)}</td></tr>`).join("")}</tbody></table></div></section>`;
+  }
+  function videosBlock(mid) {
+    const v = ((window.SOURCES || {})[mid] || {}).vid || [];
+    if (!v.length) return "";
+    return `<section class="block" id="videos"><h3>วิดีโอสำหรับฝึกทำตาม</h3><div class="tbl"><table><tbody>${v.map((x) => `<tr><td>${ext(x.u, x.t)}<div class="small muted">${esc([x.ch, x.lang, x.len].filter(Boolean).join(" · "))}</div></td><td class="small">${inline(x.d)}</td></tr>`).join("")}</tbody></table></div><p class="small muted" style="margin-top:12px">วิดีโอเปิดใน YouTube เป็นผลงานของแต่ละช่อง หน้าจอหรือคำสั่งในวิดีโออาจเก่ากว่ารุ่นที่สอนในบทนี้ ถ้าไม่ตรงกันให้ยึดบทเรียนและเอกสารทางการ</p></section>`;
   }
 
   /* ---------- Exercises ---------- */
@@ -266,6 +281,7 @@
         <section class="block"><h3>จบโมดูลแล้วทำได้</h3><ul class="outcomes">${m.outcomes.map((o) => `<li>${esc(o)}</li>`).join("")}</ul></section>
         ${(m.lessons || []).map((l, i) => `<section class="block lesson" id="l${i}"><h3><span class="ln">${i + 1}</span>${esc(l.t)}</h3>${blocks(l.b)}</section>`).join("")}
         ${m.pitfalls ? `<section class="block"><h3>ข้อผิดพลาดที่พบบ่อย</h3><div class="tbl"><table><thead><tr><th>ปัญหา</th><th>ทำไมเกิด และแก้อย่างไร</th></tr></thead><tbody>${m.pitfalls.map((x) => `<tr><td class="pf">${inline(x.t)}</td><td>${inline(x.d)}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
+        ${sourcesBlock(mid)}
         <div class="next-cta surface"><div><b>อ่านจบแล้ว ลงมือทำต่อ</b><p class="small muted">${exs.length ? `แบบฝึก ${exs.length} ข้อ ตรวจคำตอบอัตโนมัติ` : "ภารกิจทำบนเครื่องของคุณ"}</p></div><a class="btn btn-primary" href="#/track/${tid}/${mid}/lab">ไปที่ลงมือทำ</a></div>`;
     } else if (tab === "lab") {
       const mis = m.lab && m.lab.mission;
@@ -273,7 +289,8 @@
       body = `${need ? `<div class="surface lab-intro"><div><b>ข้อมูลที่ใช้</b><p class="small muted">ร้านกาแฟออนไลน์สมมติ ปี 2025: customers, products, orders, order_items ดาวน์โหลดไปใช้ใน Excel, Google Sheets หรือ Python บนเครื่องได้</p></div>${csvButtons()}</div>` : ""}
         ${m.lab && m.lab.intro ? `<div class="block">${blocks(m.lab.intro)}</div>` : ""}
         ${exs.length ? `<section class="block"><h3>แบบฝึก <span class="muted small num">ผ่าน ${exDone}/${exs.length}</span></h3>${exs.map((ex, i) => exerciseCard(mid, ex, i)).join("")}</section>` : ""}
-        ${mis ? `<section class="block"><h3>ภารกิจบนเครื่องของคุณ: ${esc(mis.t)}</h3>${blocks([{ steps: mis.steps }])}${mis.done ? `<h4 style="margin-top:16px">เช็กว่าทำครบ</h4><div class="mis">${mis.done.map((d, i) => `<button class="mis-item ${S.mis[mid] && S.mis[mid][i] ? "done" : ""}" role="checkbox" aria-checked="${!!(S.mis[mid] && S.mis[mid][i])}" data-mis="${mid}:${i}"><span class="box"></span><span>${inline(d)}</span></button>`).join("")}</div>` : ""}</section>` : ""}`;
+        ${mis ? `<section class="block"><h3>ภารกิจบนเครื่องของคุณ: ${esc(mis.t)}</h3>${blocks([{ steps: mis.steps }])}${mis.done ? `<h4 style="margin-top:16px">เช็กว่าทำครบ</h4><div class="mis">${mis.done.map((d, i) => `<button class="mis-item ${S.mis[mid] && S.mis[mid][i] ? "done" : ""}" role="checkbox" aria-checked="${!!(S.mis[mid] && S.mis[mid][i])}" data-mis="${mid}:${i}"><span class="box"></span><span>${inline(d)}</span></button>`).join("")}</div>` : ""}</section>` : ""}
+        ${videosBlock(mid)}`;
     } else if (tab === "ai") {
       body = `<section class="block"><p class="muted small" style="margin-bottom:12px">แก้ข้อความใน [วงเล็บ] ให้ตรงกับคุณก่อนส่ง Prompt ทุกตัวตั้งให้ AI สอนและใบ้ ไม่ทำงานแทนคุณ</p>${m.prompts.map((x) => promptCard(x.t, x.p)).join("")}</section>`;
     } else if (tab === "project") {
